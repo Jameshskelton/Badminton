@@ -1,0 +1,64 @@
+[gd_scene load_steps=2 format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.0784314, 0.121569, 0.176471, 0.97)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.941176, 0.415686, 0.239216, 0.65)
+
+[node name="EndScreen" type="Control"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 370.0
+offset_top = 180.0
+offset_right = 910.0
+offset_bottom = 520.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Content" type="VBoxContainer" parent="Panel"]
+offset_left = 34.0
+offset_top = 32.0
+offset_right = 506.0
+offset_bottom = 308.0
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Panel/Content"]
+text = "Match Over"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 36
+
+[node name="Body" type="Label" parent="Panel/Content"]
+text = "Summary goes here."
+horizontal_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 24
+
+[node name="Buttons" type="HBoxContainer" parent="Panel/Content"]
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="PlayAgainButton" type="Button" parent="Panel/Content/Buttons"]
+custom_minimum_size = Vector2(180, 48)
+text = "Play Again"
+
+[node name="MenuButton" type="Button" parent="Panel/Content/Buttons"]
+custom_minimum_size = Vector2(180, 48)
+text = "Main Menu"

@@ -1,0 +1,91 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud_controller.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/EndScreen.tscn" id="2_end_screen"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Overlay" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="Overlay"]
+offset_left = 498.0
+offset_top = 26.0
+offset_right = 620.0
+offset_bottom = 60.0
+text = "PLAYER"
+theme_override_font_sizes/font_size = 20
+
+[node name="PlayerScoreValue" type="Label" parent="Overlay"]
+offset_left = 540.0
+offset_top = 52.0
+offset_right = 620.0
+offset_bottom = 118.0
+text = "0"
+theme_override_font_sizes/font_size = 54
+
+[node name="Divider" type="Label" parent="Overlay"]
+offset_left = 620.0
+offset_top = 46.0
+offset_right = 662.0
+offset_bottom = 116.0
+text = ":"
+theme_override_font_sizes/font_size = 54
+
+[node name="AIScoreLabel" type="Label" parent="Overlay"]
+offset_left = 676.0
+offset_top = 26.0
+offset_right = 788.0
+offset_bottom = 60.0
+text = "OPPONENT"
+theme_override_font_sizes/font_size = 20
+
+[node name="AIScoreValue" type="Label" parent="Overlay"]
+offset_left = 692.0
+offset_top = 52.0
+offset_right = 772.0
+offset_bottom = 118.0
+text = "0"
+theme_override_font_sizes/font_size = 54
+
+[node name="MessageLabel" type="Label" parent="Overlay"]
+offset_left = 280.0
+offset_top = 122.0
+offset_right = 1000.0
+offset_bottom = 168.0
+horizontal_alignment = 1
+autowrap_mode = 3
+text = "Press Space to serve."
+theme_override_font_sizes/font_size = 24
+
+[node name="HintLabel" type="Label" parent="Overlay"]
+offset_left = 28.0
+offset_top = 658.0
+offset_right = 760.0
+offset_bottom = 712.0
+text = "A / D move across the court   W / S move through depth   Space swing   Shift lob   Esc pause"
+theme_override_font_sizes/font_size = 18
+
+[node name="PauseOverlay" type="ColorRect" parent="Overlay"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+
+[node name="PauseLabel" type="Label" parent="Overlay/PauseOverlay"]
+offset_left = 540.0
+offset_top = 316.0
+offset_right = 740.0
+offset_bottom = 376.0
+horizontal_alignment = 1
+text = "Paused"
+theme_override_font_sizes/font_size = 38
+
+[node name="EndScreen" parent="Overlay" instance=ExtResource("2_end_screen")]

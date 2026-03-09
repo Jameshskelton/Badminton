@@ -1,0 +1,94 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(17, 0.2, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_long_line"]
+size = Vector3(17, 0.03, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_short_line"]
+size = Vector3(0.08, 0.03, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_net"]
+size = Vector3(0.12, 1.45, 7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.18, 1.9, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.141176, 0.388235, 0.388235, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_line"]
+albedo_color = Color(0.964706, 0.960784, 0.941176, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_net"]
+albedo_color = Color(0.807843, 0.843137, 0.85098, 0.95)
+transparency = 1
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_post"]
+albedo_color = Color(0.0862745, 0.109804, 0.160784, 1)
+roughness = 0.18
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_service"]
+albedo_color = Color(0.956863, 0.415686, 0.239216, 1)
+roughness = 0.18
+
+[node name="Court" type="Node3D"]
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.1, 0)
+mesh = SubResource("BoxMesh_floor")
+material_override = SubResource("StandardMaterial3D_floor")
+
+[node name="CenterLine" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 0)
+mesh = SubResource("BoxMesh_short_line")
+material_override = SubResource("StandardMaterial3D_line")
+
+[node name="TopBoundary" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, -3.5)
+mesh = SubResource("BoxMesh_long_line")
+material_override = SubResource("StandardMaterial3D_line")
+
+[node name="BottomBoundary" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.02, 3.5)
+mesh = SubResource("BoxMesh_long_line")
+material_override = SubResource("StandardMaterial3D_line")
+
+[node name="LeftBoundary" type="MeshInstance3D" parent="."]
+position = Vector3(-8.5, 0.02, 0)
+mesh = SubResource("BoxMesh_short_line")
+material_override = SubResource("StandardMaterial3D_line")
+
+[node name="RightBoundary" type="MeshInstance3D" parent="."]
+position = Vector3(8.5, 0.02, 0)
+mesh = SubResource("BoxMesh_short_line")
+material_override = SubResource("StandardMaterial3D_line")
+
+[node name="PlayerServiceLine" type="MeshInstance3D" parent="."]
+position = Vector3(-4.25, 0.02, 0)
+mesh = SubResource("BoxMesh_short_line")
+material_override = SubResource("StandardMaterial3D_service")
+
+[node name="OpponentServiceLine" type="MeshInstance3D" parent="."]
+position = Vector3(4.25, 0.02, 0)
+mesh = SubResource("BoxMesh_short_line")
+material_override = SubResource("StandardMaterial3D_service")
+
+[node name="Net" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.725, 0)
+mesh = SubResource("BoxMesh_net")
+material_override = SubResource("StandardMaterial3D_net")
+
+[node name="PostBack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, -3.58)
+mesh = SubResource("BoxMesh_post")
+material_override = SubResource("StandardMaterial3D_post")
+
+[node name="PostFront" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.95, 3.58)
+mesh = SubResource("BoxMesh_post")
+material_override = SubResource("StandardMaterial3D_post")

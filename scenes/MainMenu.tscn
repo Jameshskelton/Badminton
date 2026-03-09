@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cp7go7psvpqb0"]
+
+[ext_resource type="Script" uid="uid://dbpoxhypmp7t3" path="res://scripts/ui/menu_controller.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.0784314, 0.121569, 0.176471, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.278431, 0.819608, 0.658824, 0.6)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+
+[node name="MainMenu" type="Control" unique_id=1350779047]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1886470376]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0862745, 0.137255, 1)
+
+[node name="AccentTop" type="ColorRect" parent="." unique_id=1039935592]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 160.0
+color = Color(0.168627, 0.482353, 0.458824, 0.35)
+
+[node name="AccentBottom" type="ColorRect" parent="." unique_id=431022318]
+layout_mode = 0
+offset_top = 520.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.933333, 0.415686, 0.239216, 0.18)
+
+[node name="CenterPanel" type="PanelContainer" parent="." unique_id=1332854752]
+layout_mode = 0
+offset_left = 328.0
+offset_top = 138.0
+offset_right = 952.0
+offset_bottom = 612.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Content" type="VBoxContainer" parent="CenterPanel" unique_id=716453082]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Kickline" type="Label" parent="CenterPanel/Content" unique_id=856420290]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "MAC PROTOTYPE"
+
+[node name="Title" type="Label" parent="CenterPanel/Content" unique_id=774405993]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "Arcade
+Badminton 3D"
+
+[node name="Body" type="Label" parent="CenterPanel/Content" unique_id=599815138]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "A side-on 3D badminton prototype: fast rallies, keyboard controls, solo versus AI, and a clean arcade feel."
+autowrap_mode = 3
+
+[node name="Controls" type="Label" parent="CenterPanel/Content" unique_id=176065832]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "A / D move across court
+W / S move through depth
+Space swings and serves
+Shift + Space sends a lob"
+autowrap_mode = 3
+
+[node name="StartButton" type="Button" parent="CenterPanel/Content" unique_id=161856770]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Start Match"
+
+[node name="QuitButton" type="Button" parent="CenterPanel/Content" unique_id=1245645001]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Quit"

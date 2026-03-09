@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/shuttle_controller.gd" id="1_script"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_tip"]
+radius = 0.12
+height = 0.24
+
+[sub_resource type="BoxMesh" id="BoxMesh_tail"]
+size = Vector3(0.08, 0.28, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tip"]
+albedo_color = Color(1, 0.960784, 0.768627, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
+albedo_color = Color(0.964706, 0.960784, 0.941176, 1)
+roughness = 0.68
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail_alt"]
+albedo_color = Color(0.278431, 0.819608, 0.658824, 1)
+roughness = 0.56
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail_warm"]
+albedo_color = Color(0.956863, 0.415686, 0.239216, 1)
+roughness = 0.56
+
+[node name="Shuttlecock" type="Node3D"]
+position = Vector3(0, 1.1, 0)
+script = ExtResource("1_script")
+
+[node name="Tip" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_tip")
+material_override = SubResource("StandardMaterial3D_tip")
+
+[node name="TailA" type="MeshInstance3D" parent="."]
+position = Vector3(-0.08, 0.16, 0)
+rotation = Vector3(0, 0, -0.35)
+mesh = SubResource("BoxMesh_tail")
+material_override = SubResource("StandardMaterial3D_tail")
+
+[node name="TailB" type="MeshInstance3D" parent="."]
+position = Vector3(0.08, 0.16, 0)
+rotation = Vector3(0, 0, 0.35)
+mesh = SubResource("BoxMesh_tail")
+material_override = SubResource("StandardMaterial3D_tail_alt")
+
+[node name="TailC" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.18, -0.08)
+rotation = Vector3(0.35, 0, 0)
+mesh = SubResource("BoxMesh_tail")
+material_override = SubResource("StandardMaterial3D_tail_warm")

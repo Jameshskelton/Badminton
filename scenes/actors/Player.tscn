@@ -1,0 +1,52 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/actors/player_controller.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.34
+height = 1.35
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
+radius = 0.34
+mid_height = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_racket"]
+size = Vector3(1.05, 0.06, 0.32)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
+albedo_color = Color(0.278431, 0.819608, 0.658824, 1)
+roughness = 0.48
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_racket"]
+albedo_color = Color(0.964706, 0.960784, 0.941176, 1)
+roughness = 0.34
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trim"]
+albedo_color = Color(0.956863, 0.415686, 0.239216, 1)
+roughness = 0.24
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.02, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.02, 0)
+mesh = SubResource("CapsuleMesh_body")
+material_override = SubResource("StandardMaterial3D_body")
+
+[node name="Racket" type="MeshInstance3D" parent="."]
+position = Vector3(0.74, 1.28, 0)
+mesh = SubResource("BoxMesh_racket")
+material_override = SubResource("StandardMaterial3D_racket")
+
+[node name="Trim" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.55, 0)
+mesh = SubResource("BoxMesh_racket")
+scale = Vector3(0.26, 0.36, 0.18)
+material_override = SubResource("StandardMaterial3D_trim")
+
+[node name="HitOrigin" type="Marker3D" parent="."]
+position = Vector3(0.84, 1.26, 0)
